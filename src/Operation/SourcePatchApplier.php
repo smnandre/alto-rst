@@ -47,7 +47,7 @@ final class SourcePatchApplier
             $cursor = $patch->span->start + $patch->span->length;
         }
 
-        return new PatchResult($bytes.substr($source, $cursor), $patches);
+        return new PatchResult($bytes . substr($source, $cursor), $patches);
     }
 
     /**
@@ -111,7 +111,6 @@ final class SourcePatchApplier
         }
 
         $overlap = $rightStart < $leftEnd
-            || ($right->span->isEmpty() && $rightStart > $leftStart && $rightStart < $leftEnd)
             || ($left->span->isEmpty() && $leftStart > $rightStart && $leftStart < $rightEnd);
 
         if ($overlap) {

@@ -1,12 +1,20 @@
-# Alto Rst
+<h1 align="center">
+  <a href="https://altophp.com/rst">
+    <img src=".github/alto-rst.svg" alt="ALTO RST">
+  </a>
+</h1>
 
-Alto Rst parses reStructuredText into the ROM, a source-positioned object
+ALTO RST parses reStructuredText into the ROM, a source-positioned object
 model you can lint, format, edit, and convert to safe HTML, preserving
 everything you don't touch.
 
-[![CI](https://github.com/altophp/rst/actions/workflows/CI.yml/badge.svg)](https://github.com/altophp/rst/actions/workflows/CI.yml)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![PHP](https://img.shields.io/badge/php-%3E%3D8.4-777bb4.svg)](composer.json)
+<p align="center">
+  <img alt="PHP Version" src="https://img.shields.io/badge/PHP-8.4%2B-00B7FF?logoColor=00B7FF&amp;labelColor=050608">
+  <img alt="CI" src="https://img.shields.io/github/actions/workflow/status/altophp/rst/CI.yml?branch=main&amp;label=Tests&amp;labelColor=050608&amp;color=00B7FF">
+  <a href="https://packagist.org/packages/alto/rst"><img alt="Packagist" src="https://img.shields.io/packagist/v/alto/rst?label=Packagist&amp;labelColor=050608&amp;color=00B7FF"></a>
+  <img alt="License" src="https://img.shields.io/github/license/altophp/rst?label=License&amp;labelColor=050608&amp;color=00B7FF">
+  <a href="https://github.com/sponsors/smnandre"><img alt="GitHub Sponsors" src="https://img.shields.io/github/sponsors/smnandre?logo=githubsponsors&amp;logoColor=00B7FF&amp;label=%20Sponsor&amp;labelColor=050608&amp;color=00B7FF"></a>
+</p>
 
 The core has no runtime Composer dependencies. It supports docutils RST,
 Sphinx syntax, and the conventions used by Symfony documentation. Trusted
@@ -26,15 +34,7 @@ The full guide set lives under [`docs/`](docs/index.md).
 | Convert a documentation directory | `ProjectConverter::convertDirectory()` |
 | Add trusted behavior | `Profile::withExtension()` |
 
-## Installation
-
-```bash
-composer require alto/rst
-```
-
-Requires PHP 8.4 or newer. No Python or Sphinx process is involved at runtime.
-
-## Render to HTML
+## Quick Start
 
 ```php
 use Alto\Rst\Rst;
@@ -61,9 +61,19 @@ Rst::sphinx();
 Rst::symfony();
 ```
 
-See [Installation](docs/install.md), [Parse and
-render](docs/parse-and-render.md), and [Security](docs/security.md) for
+See [Installation](docs/installation.md), [Parsing](docs/parsing.md),
+[Rendering](docs/rendering.md), and [Security](docs/security.md) for
 setup, profile, and rendering policies.
+
+## Installation
+
+Install ALTO RST with Composer:
+
+```bash
+composer require alto/rst
+```
+
+ALTO RST requires PHP 8.4 or later. No Python or Sphinx process is involved at runtime.
 
 ## Parse a document when you need more
 
@@ -103,10 +113,10 @@ Resolved footnotes, citations, and substitutions have explicit Markdown
 mappings, including collision-safe anchors across expanded include files.
 Code fence language names such as `html+twig` remain unchanged.
 
-The documentation covers this in more depth: [Lint RST](docs/lint.md) to run
-and configure the recommended rules, [Convert documents](docs/convert.md) to
-convert individual documents or complete projects between RST and Markdown,
-and [Fix, format, and edit](docs/writing.md) for conservative fixes,
+The documentation covers this in more depth: [Linting](docs/linting.md)
+to run and configure the recommended rules, [Conversion](docs/conversion.md)
+to convert individual documents or complete projects between RST and Markdown,
+and [Editing](docs/editing.md) for conservative fixes,
 formatting, typed edits, diffs, and conflict-safe file persistence.
 
 ## Extend
@@ -114,29 +124,54 @@ formatting, typed edits, diffs, and conflict-safe file persistence.
 Trusted extensions add directives, roles, lint rules, fixes, formatter
 passes, statistics, and conversion mappings through compiled profile
 contracts. Read [Extensions](docs/extensions.md) for the extension contracts
-and [Reference graph](docs/references.md) for how local and project-wide
+and [References](docs/references.md) for how local and project-wide
 targets, links, notes, citations, and substitutions resolve.
 
 ## Documentation
 
-- [Documentation index](docs/index.md): browse the complete guide set.
-- [Security](docs/security.md): control URLs, raw HTML, includes, and other
-  file-reading constructs.
+- [Installation](docs/installation.md) and [Getting started](docs/getting-started.md)
+- [Parsing](docs/parsing.md) and [Rendering](docs/rendering.md)
+- [Linting](docs/linting.md) and [Editing](docs/editing.md)
+- [Conversion](docs/conversion.md) and [References](docs/references.md)
+- [Extensions](docs/extensions.md), [Security](docs/security.md), and
+  [Errors](docs/errors.md)
 
-## Development
+The [documentation index](docs/index.md) lists these pages in site navigation
+order and links their focused guides.
+
+## Contributing
+
+Contributions of all kinds are welcome. Visit the
+[project on GitHub](https://github.com/altophp/rst) to
+[report a bug](https://github.com/altophp/rst/issues/new),
+[suggest a feature](https://github.com/altophp/rst/issues/new), or
+[open a pull request](https://github.com/altophp/rst/pulls).
+
+Before submitting code, run:
 
 ```bash
-composer qa        # phpstan (max), php-cs-fixer, phpunit
-composer tests     # phpunit only
-composer coverage  # phpunit with a 97% line-coverage floor
+# Runs PHP CS Fixer, PHPStan, and PHPUnit
+composer qa
 ```
 
-The suite runs against a pinned docutils 0.23 fixture corpus committed to the
-repository. No Python or Sphinx process is involved, at runtime or at test time.
+Changes to public behavior should include tests and documentation.
 
-Set `ALTO_RST_UX_CORPUS` to a Symfony UX checkout to also run the corpus
-conversion tests; they skip when it is unset.
+Run `composer coverage` separately to enforce the 97% line-coverage floor.
+The suite uses a pinned docutils 0.23 fixture corpus and does not run Python or
+Sphinx. Set `ALTO_RST_UX_CORPUS` to a Symfony UX checkout to enable the optional
+corpus conversion tests.
+
+## Support
+
+ALTO RST is open source and independently maintained by
+[Simon André](https://smnandre.dev). If it is useful to your work, you can
+support its continued development through
+[GitHub Sponsors](https://github.com/sponsors/smnandre).
+
+Sharing the package or
+[starring it on GitHub](https://github.com/altophp/rst) also helps.
 
 ## License
 
-Alto Rst is available under the [MIT License](LICENSE).
+ALTO RST is released by [ALTO PHP](https://altophp.com) under the
+[MIT License](LICENSE).

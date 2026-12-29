@@ -1,28 +1,36 @@
-# Alto Rst documentation
+# ALTO RST
 
-Alto Rst parses, renders, lints, converts, and safely edits
-reStructuredText from PHP. These pages document its public PHP API.
+ALTO RST parses reStructuredText into a source-positioned object model and
+renders safe HTML without running Python or Sphinx. The same model supports
+linting, formatting, editing, references, and conversion.
 
-## First steps
+```php
+use Alto\Rst\Rst;
 
-1. [Install Alto Rst](install.md).
-2. [Parse and render a document](parse-and-render.md).
+$html = Rst::sphinx()->toHtml("Guide\n=====\n\nWelcome.\n");
+```
 
-## Validate and migrate documentation
+The package has no runtime Composer dependencies. It supports docutils RST,
+Sphinx syntax, and Symfony documentation conventions without claiming to
+replace the complete Sphinx toolchain.
 
-- [Lint RST](lint.md): run and configure the 20 recommended rules.
-- [Convert documents](convert.md): convert individual documents or complete
-  RST projects to Markdown, and Markdown back to RST.
+## Documentation
 
-## Maintain RST source
+- [Installation](installation.md)
+- [Getting started](getting-started.md)
+- [Parsing](parsing.md)
+- [Rendering](rendering.md)
+- [Linting](linting.md)
+- [Editing](editing.md)
+- [Conversion](conversion.md)
+- [References](references.md)
+- [Extensions](extensions.md)
+- [Security](security.md)
+- [Errors](errors.md)
 
-- [Fix, format, and edit](writing.md): plan minimal byte patches, preview
-  diffs, and save with conflict detection.
+HTML output escapes text, filters unsafe URLs, and keeps file-reading
+constructs disabled by default. Read [Security](security.md) before granting
+additional authority.
 
-## Understand the engine
-
-- [Reference graph](references.md): resolve document and project-wide links,
-  targets, footnotes, citations, and substitutions.
-- [Security](security.md): understand trust boundaries, file access, raw
-  HTML authority, and resource limits.
-- [Extensions](extensions.md): executable profile extension contracts.
+The public contract consists of documented types and methods. Types marked
+`@internal` in source remain implementation details.
